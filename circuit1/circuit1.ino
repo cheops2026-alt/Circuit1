@@ -1,16 +1,13 @@
 #include <SoftwareSerial.h>
 
-
 const int trig1 = 3;
 const int echo1 = 4;
 const int trig2 = 5;
 const int echo2 = 6;
 
-
 const int bluetoothRX = 10;
 const int bluetoothTX = 11;
 SoftwareSerial BTSerial(bluetoothRX, bluetoothTX);
-
 long duration;
 float distance1, distance2;
 
@@ -22,12 +19,10 @@ void setup() {
   pinMode(echo1, INPUT);
   pinMode(trig2, OUTPUT);
   pinMode(echo2, INPUT);
-
   Serial.println("Ultrasonic + Bluetooth ready");
 }
 
 void loop() {
-  // Read first ultrasonic sensor
   digitalWrite(trig1, LOW);
   delayMicroseconds(2);
   digitalWrite(trig1, HIGH);
@@ -35,7 +30,6 @@ void loop() {
   digitalWrite(trig1, LOW);
   duration = pulseIn(echo1, HIGH);
   distance1 = duration * 0.0344 / 2; 
-
 
   digitalWrite(trig2, LOW);
   delayMicroseconds(2);
@@ -50,7 +44,6 @@ void loop() {
   Serial.print(" cm \ curve: ");
   Serial.print(distance2);
   Serial.println(" cm");
-
 
   BTSerial.print("Height:");
   BTSerial.print(distance1);
